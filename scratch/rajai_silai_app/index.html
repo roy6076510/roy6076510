@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Rajai Silai - Complete App</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Global Navigation Bar -->
+  <header class="app-navigation">
+    <div class="nav-brand">
+      <i class="fa-solid fa-scissors brand-icon"></i>
+      <div>
+        <h1 class="brand-title">Rajai Silai Pro</h1>
+        <p class="brand-subtitle">Amazon-Style Multi-Role Platform</p>
+      </div>
+    </div>
+    
+    <!-- User Auth Status Strip (Email hidden as requested) -->
+    <div class="user-auth-pill" id="userAuthPill">
+      <i class="fa-solid fa-user-shield"></i>
+      <span id="currentRoleLabel">Role: Admin</span>
+      <button class="btn-auth-switch" onclick="openAuthModal()"><i class="fa-solid fa-right-to-bracket"></i> Login / Role</button>
+    </div>
+
+    <!-- Mode Switcher Tabs -->
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="tab-customer" onclick="switchView('customer')">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>1. Customer App</span>
+      </button>
+      <button class="mode-btn" id="tab-karigar" onclick="switchView('karigar')">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>2. Karigar Tracker</span>
+        <span class="badge-count" id="order-count-badge">1</span>
+      </button>
+      <button class="mode-btn" id="tab-admin" onclick="switchView('admin')">
+        <i class="fa-solid fa-lock"></i>
+        <span>3. Admin Dashboard</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- VIEW 1: CUSTOMER APP (AMAZON-STYLE ALL-IN-ONE PAGE) -->
+    <section id="view-customer" class="view-panel active">
+      <div class="mobile-frame-wrapper">
+        <div class="mobile-frame">
+          <!-- Mobile Status Bar -->
+          <div class="mobile-status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <i class="fa-solid fa-signal"></i>
+              <i class="fa-solid fa-wifi"></i>
+              <i class="fa-solid fa-battery-full"></i>
+            </div>
+          </div>
+
+          <!-- Amazon-Style Top Bar -->
+          <div class="amazon-header">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" placeholder="Search Rajai Silai, Velvet, Cotton..." readonly>
+              <i class="fa-solid fa-camera camera-icon"></i>
+            </div>
+            <div class="cart-icon-wrapper" onclick="addToCart()">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="cart-badge" id="cart-count">0</span>
+            </div>
+          </div>
+
+          <!-- Product Selector Pill (Cotton / Velvet / Silk) -->
+          <div class="product-catalog-bar" id="productCatalogBar">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Delivery Location Strip -->
+          <div class="location-strip">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Deliver to Jaipur - 302001 (Free Door Pickup)</span>
+          </div>
+
+          <!-- Main Scrollable App Content -->
+          <div class="mobile-content">
+
+            <!-- Hero Carousel: 4 High-Definition Images Slider -->
+            <div class="carousel-container">
+              <div class="carousel-slides" id="carouselSlides">
+                <div class="slide active"><img id="carImg1" src="img/stitch_1.jpg" alt="Slide 1"></div>
+                <div class="slide"><img id="carImg2" src="img/stitch_2.jpg" alt="Slide 2"></div>
+                <div class="slide"><img id="carImg3" src="img/stitch_3.jpg" alt="Slide 3"></div>
+                <div class="slide"><img id="carImg4" src="img/stitch_4.jpg" alt="Slide 4"></div>
+              </div>
+              <div class="carousel-nav">
+                <button class="prev-btn" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="next-btn" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="carousel-dots" id="carouselDots">
+                <span class="dot active" onclick="setSlide(0)"></span>
+                <span class="dot" onclick="setSlide(1)"></span>
+                <span class="dot" onclick="setSlide(2)"></span>
+                <span class="dot" onclick="setSlide(3)"></span>
+              </div>
+              <div class="carousel-badge"><i class="fa-solid fa-camera"></i> 4 HD Photos</div>
+            </div>
+
+            <!-- Thumbnail Grid -->
+            <div class="thumb-grid">
+              <img id="thumbImg1" src="img/stitch_1.jpg" class="thumb-img active" onclick="setSlide(0)" alt="Thumb 1">
+              <img id="thumbImg2" src="img/stitch_2.jpg" class="thumb-img" onclick="setSlide(1)" alt="Thumb 2">
+              <img id="thumbImg3" src="img/stitch_3.jpg" class="thumb-img" onclick="setSlide(2)" alt="Thumb 3">
+              <img id="thumbImg4" src="img/stitch_4.jpg" class="thumb-img" onclick="setSlide(3)" alt="Thumb 4">
+            </div>
+
+            <!-- Dynamic Details -->
+            <div class="product-details-card">
+              <div class="brand-tag">
+                <span class="choice-tag"><i class="fa-solid fa-award"></i> Amazon's Choice</span>
+                <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9 (1,420+ bookings)</span>
+              </div>
+
+              <!-- Service Name Heading -->
+              <h2 class="service-heading" id="customerServiceTitle">Premium Rajai Silai</h2>
+              <p class="service-desc" id="customerServiceDesc">Custom Heavy Winter Quilt Hand Stitching by Expert Karigars with Doorstep Pickup & Delivery</p>
+
+              <hr class="divider">
+
+              <!-- Single-Page Type Selector (Radio Buttons / Choice Chips) -->
+              <div class="variant-section">
+                <div class="section-title-row">
+                  <span class="section-title">Select Rajai Type / Size:</span>
+                  <span class="selected-variant-name" id="selectedVariantText">Double Bed (₹300)</span>
+                </div>
+
+                <div class="variant-grid" id="variantGrid">
+                  <!-- Single (₹200) -->
+                  <label class="variant-card" id="card-single" onclick="selectVariant('single', 200, 'Single Bed')">
+                    <input type="radio" name="rajai_type" value="single">
+                    <div class="radio-custom"></div>
+                    <div class="variant-info">
+                      <div class="variant-name">Single</div>
+                      <div class="variant-price" id="priceTagSingle">₹200</div>
+                      <div class="variant-sub">6 x 4 Feet</div>
+                    </div>
+                  </label>
+
+                  <!-- Double (₹300) - Default Selected -->
+                  <label class="variant-card selected" id="card-double" onclick="selectVariant('double', 300, 'Double Bed')">
+                    <input type="radio" name="rajai_type" value="double" checked>
+                    <div class="radio-custom"></div>
+                    <div class="badge-pop">Popular</div>
+                    <div class="variant-info">
+                      <div class="variant-name">Double</div>
+                      <div class="variant-price" id="priceTagDouble">₹300</div>
+                      <div class="variant-sub">7 x 6 Feet</div>
+                    </div>
+                  </label>
+
+                  <!-- Urgent (₹399) -->
+                  <label class="variant-card" id="card-urgent" onclick="selectVariant('urgent', 399, 'Urgent Express')">
+                    <input type="radio" name="rajai_type" value="urgent">
+                    <div class="radio-custom"></div>
+                    <div class="badge-fast">⚡ 24h Fast</div>
+                    <div class="variant-info">
+                      <div class="variant-name">Urgent</div>
+                      <div class="variant-price" id="priceTagUrgent">₹399</div>
+                      <div class="variant-sub">Express Delivery</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Dynamic Price Box -->
+              <div class="price-display-box">
+                <div class="price-main">
+                  <span class="currency">₹</span>
+                  <span class="amount" id="displayPrice">300</span>
+                  <span class="mrp" id="displayMRP">₹500</span>
+                  <span class="discount-badge">40% OFF</span>
+                </div>
+                <div class="tax-note">Inclusive of all taxes & free door pickup</div>
+              </div>
+
+              <!-- Quantity Selector & Total Counter -->
+              <div class="qty-section">
+                <span class="qty-label">Quantity:</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="updateQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                  <span class="qty-value" id="qtyVal">1</span>
+                  <button class="qty-btn" onclick="updateQty(1)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="total-summary">
+                  Total: <strong id="totalPriceCalc">₹300</strong>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-buttons-row">
+                <button class="btn btn-cart" onclick="addToCart()">
+                  <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                </button>
+                <button class="btn btn-buy" onclick="openBookingModal()">
+                  <i class="fa-solid fa-bolt"></i> Book Now
+                </button>
+              </div>
+
+              <!-- Feature Highlights -->
+              <div class="features-list">
+                <div class="feat-item">
+                  <i class="fa-solid fa-truck-ramp-box feat-icon"></i>
+                  <div>
+                    <strong>Free Doorstep Pickup</strong>
+                    <p>Karigar picks up raw cotton & cover from home</p>
+                  </div>
+                </div>
+                <div class="feat-item">
+                  <i class="fa-solid fa-shield-halved feat-icon"></i>
+                  <div>
+                    <strong>Stitching Guarantee</strong>
+                    <p>Double stitch thread work for 5+ winter seasons</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: KARIGAR APP (SIMPLIFIED WORK TRACKER) -->
+    <section id="view-karigar" class="view-panel">
+      <div class="karigar-container">
+        <!-- Header -->
+        <div class="karigar-header">
+          <div>
+            <h2><i class="fa-solid fa-user-gear"></i> Karigar Dashboard</h2>
+            <p>Simplified Work Tracker & Earnings Summary</p>
+          </div>
+          <div class="karigar-status-toggle">
+            <span class="status-indicator active"></span>
+            <span>Online for New Orders</span>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Cards -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <i class="fa-solid fa-circle-check stat-icon green"></i>
+            <div>
+              <span class="stat-label">Total Stitching Completed</span>
+              <h3 class="stat-val" id="karigarCompletedCount">15</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-clock-rotate-left stat-icon blue"></i>
+            <div>
+              <span class="stat-label">Pending Assigned Jobs</span>
+              <h3 class="stat-val" id="karigarPendingCount">1</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-indian-rupee-sign stat-icon purple"></i>
+            <div>
+              <span class="stat-label">Calculated Payout Earnings</span>
+              <h3 class="stat-val" id="karigarEarningsVal">₹3,450</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Filter Tabs -->
+        <div class="order-tabs">
+          <button class="order-tab-btn active" onclick="filterOrders('all')">All Jobs (<span id="cnt-all">1</span>)</button>
+          <button class="order-tab-btn" onclick="filterOrders('pending')">Pending</button>
+          <button class="order-tab-btn" onclick="filterOrders('in_progress')">In Progress</button>
+          <button class="order-tab-btn" onclick="filterOrders('completed')">Completed Jobs</button>
+        </div>
+
+        <!-- Simplified Order Cards Feed -->
+        <div class="orders-feed" id="ordersFeed">
+          <!-- Live order cards rendered by JS -->
+        </div>
+
+        <!-- Earnings History Table -->
+        <div class="card-box" style="margin-top: 24px;">
+          <h3 class="card-title"><i class="fa-solid fa-receipt"></i> Date-Wise Earnings & Job Payout History</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Date</th>
+                  <th>Service & Type Tag</th>
+                  <th>Stitching Payout Rate</th>
+                  <th>Payment Approval Status</th>
+                </tr>
+              </thead>
+              <tbody id="karigarEarningsTable">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN PANEL & SECURITY CONTROLS -->
+    <section id="view-admin" class="view-panel">
+
+      <!-- DEDICATED ADMIN LOGIN SCREEN -->
+      <div id="adminLoginScreen" class="admin-login-wrapper" style="display: flex;">
+        <div class="admin-login-card">
+          <div class="admin-login-header">
+            <i class="fa-solid fa-user-shield admin-lock-icon"></i>
+            <h2>Admin Portal Access</h2>
+            <p>Please authenticate with your master credentials</p>
+          </div>
+
+          <div id="adminLoginError" class="login-error-alert" style="display:none;">
+            <i class="fa-solid fa-triangle-exclamation"></i> Invalid Email or Password
+          </div>
+
+          <form onsubmit="handleDedicatedAdminLogin(event)">
+            <div class="form-group">
+              <label><i class="fa-solid fa-envelope"></i> Admin Email ID</label>
+              <input type="email" id="dedicatedAdminEmail" placeholder="roy60765@gmail.com" required value="roy60765@gmail.com">
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-lock"></i> Password</label>
+              <input type="password" id="dedicatedAdminPassword" placeholder="Enter password" required value="roy60765">
+            </div>
+            <button type="submit" class="btn btn-buy full-width">
+              <i class="fa-solid fa-right-to-bracket"></i> Login to Admin Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MAIN ADMIN DASHBOARD -->
+      <div id="adminDashboardContainer" class="admin-container" style="display: none;">
+        <div class="admin-header">
+          <div>
+            <h2><i class="fa-solid fa-user-shield"></i> Admin Control Panel</h2>
+            <p>Order Feed, Payment Approvals, Product Editor & Credentials Manager</p>
+          </div>
+          <div class="admin-header-actions">
+            <button class="btn-notification-perm" onclick="requestNotificationPermission()">
+              <i class="fa-solid fa-bell"></i> Enable Alerts
+            </button>
+            <button class="btn-logout" onclick="handleAdminLogout()">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Sub Tabs -->
+        <div class="admin-nav-tabs">
+          <button class="admin-nav-btn active" onclick="switchAdminTab('feed')"><i class="fa-solid fa-list-check"></i> Live Order Feed & Approvals</button>
+          <button class="admin-nav-btn" onclick="switchAdminTab('products')"><i class="fa-solid fa-boxes-packing"></i> Manage Items / Edit Products</button>
+          <button class="admin-nav-btn" onclick="switchAdminTab('karigars')"><i class="fa-solid fa-users-gear"></i> Karigar Roster</button>
+          <button class="admin-nav-btn" onclick="switchAdminTab('security')"><i class="fa-solid fa-key"></i> Edit Admin Profile & Settings</button>
+        </div>
+
+        <!-- TAB A: LIVE ORDER FEED & PAYMENT APPROVAL ("Approve & Pay") -->
+        <div id="admin-tab-feed" class="admin-tab-content active">
+          <!-- Stats Overview Cards -->
+          <div class="admin-stats-grid">
+            <div class="stat-card">
+              <i class="fa-solid fa-wallet stat-icon green"></i>
+              <div>
+                <span class="stat-label">Total Revenue</span>
+                <h3 class="stat-val" id="adminTotalRevenue">₹300</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fa-solid fa-cart-flatbed stat-icon blue"></i>
+              <div>
+                <span class="stat-label">Total Bookings</span>
+                <h3 class="stat-val" id="adminTotalBookings">1</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fa-solid fa-money-bill-transfer stat-icon purple"></i>
+              <div>
+                <span class="stat-label">Approved Payouts</span>
+                <h3 class="stat-val" id="adminApprovedPayoutsVal">₹0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 class="card-title"><i class="fa-solid fa-cash-register"></i> Payment Approval Queue ("Approve & Pay")</h3>
+            <p class="section-subtitle">Karigars dwara completed jobs par Approve & Pay dabaayein to mark Payment Done (Green Badge).</p>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Service & Type</th>
+                    <th>Customer Name & Address</th>
+                    <th>Order Amount</th>
+                    <th>Karigar Payout</th>
+                    <th>Payment Status</th>
+                    <th>Admin Approval Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminApprovalTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: MANAGE ITEMS / EDIT PRODUCTS (Cotton, Velvet, Silk Rajai) -->
+        <div id="admin-tab-products" class="admin-tab-content">
+          <div class="card-box admin-config-box">
+            <div class="section-header-flex">
+              <h3 class="card-title"><i class="fa-solid fa-pen-to-square"></i> Product Catalog Editor</h3>
+              <button class="btn-sm btn-accept" onclick="addNewProduct()"><i class="fa-solid fa-plus"></i> Add New Product</button>
+            </div>
+            
+            <div class="products-list-grid" id="adminProductsList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB C: KARIGAR ROSTER (`handleDeleteKarigar`) -->
+        <div id="admin-tab-karigars" class="admin-tab-content">
+          <div class="card-box">
+            <div class="section-header-flex">
+              <h3 class="card-title"><i class="fa-solid fa-users-gear"></i> Karigar Roster (`handleDeleteKarigar`)</h3>
+              <button class="btn-sm btn-accept" onclick="openAddKarigarModal()"><i class="fa-solid fa-user-plus"></i> Add New Karigar</button>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Karigar ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Speciality</th>
+                    <th>Assigned Orders</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="karigarTableBody">
+                  <!-- Dynamically Populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB D: EDIT ADMIN PROFILE & SECURITY SETTINGS -->
+        <div id="admin-tab-security" class="admin-tab-content">
+          <div class="card-box" style="max-width: 600px;">
+            <h3 class="card-title"><i class="fa-solid fa-lock"></i> Edit Admin Profile & Credentials Settings</h3>
+            <p class="section-subtitle">Real-time update in Auth Credentials. Changes take effect immediately for future logins.</p>
+            
+            <form onsubmit="updateAdminCredentials(event)">
+              <div class="form-group">
+                <label><i class="fa-solid fa-envelope"></i> Admin Email ID</label>
+                <input type="email" id="adminCredEmail" value="roy60765@gmail.com" required>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-phone"></i> Admin Phone Number</label>
+                <input type="tel" id="adminCredPhone" value="7817093487" required>
+              </div>
+
+              <hr class="divider">
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-key"></i> Current Password</label>
+                <input type="password" id="adminCredCurrentPass" placeholder="Enter current password" required>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-key"></i> New Password</label>
+                <input type="password" id="adminCredNewPass" placeholder="Enter new password">
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-key"></i> Confirm New Password</label>
+                <input type="password" id="adminCredConfirmPass" placeholder="Confirm new password">
+              </div>
+
+              <button type="submit" class="btn btn-buy full-width">
+                <i class="fa-solid fa-floppy-disk"></i> Save / Update Credentials
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AUTHENTICATION MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-shield"></i> User Authentication</h3>
+        <button class="close-modal" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-role-selector">
+          <button class="role-chip active" id="chip-customer" onclick="selectAuthRole('customer')">Customer OTP</button>
+          <button class="role-chip" id="chip-karigar" onclick="selectAuthRole('karigar')">Karigar OTP</button>
+          <button class="role-chip" id="chip-admin" onclick="selectAuthRole('admin')">Admin Login</button>
+        </div>
+
+        <div id="otpAuthForm">
+          <div class="form-group">
+            <label><i class="fa-solid fa-mobile-button"></i> 10-Digit Mobile Number</label>
+            <input type="tel" id="otpPhoneInput" placeholder="e.g. 9829012345" value="9829012345">
+          </div>
+          <button class="btn btn-cart full-width" onclick="sendOTP()"><i class="fa-solid fa-paper-plane"></i> Send SMS OTP</button>
+          
+          <div id="otpVerificationBox" style="display:none; margin-top: 14px;">
+            <div class="form-group">
+              <label>Enter 6-Digit OTP Code</label>
+              <input type="text" id="otpCodeInput" placeholder="e.g. 123456" value="123456">
+            </div>
+            <button class="btn btn-buy full-width" onclick="verifyOTP()"><i class="fa-solid fa-check-double"></i> Verify & Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Booking Modal for Customer App -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-check"></i> Book Rajai Silai Service</h3>
+        <button class="close-modal" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary-box">
+          <div class="summary-row">
+            <span>Service Name:</span>
+            <strong id="modalServiceTitle">Premium Rajai Silai</strong>
+          </div>
+          <div class="summary-row">
+            <span>Selected Type Label:</span>
+            <span class="type-pill" id="modalTypePill">Double</span>
+          </div>
+          <div class="summary-row">
+            <span>Quantity:</span>
+            <strong id="modalQty">1</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable Amount:</span>
+            <strong class="total-price" id="modalPrice">₹300</strong>
+          </div>
+        </div>
+
+        <form id="bookingForm" onsubmit="confirmOrder(event)">
+          <div class="form-group">
+            <label><i class="fa-solid fa-user"></i> Aapka Naam (Customer Name)</label>
+            <input type="text" id="custName" placeholder="e.g. Ramesh Kumar" required value="Ramesh Kumar">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-phone"></i> Mobile Number</label>
+            <input type="tel" id="custPhone" placeholder="e.g. 98290XXXXX" required value="9829012345">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-house"></i> Pickup Address</label>
+            <textarea id="custAddress" rows="2" required>Plot 42, Malviya Nagar, Jaipur</textarea>
+          </div>
+          <button type="submit" class="btn btn-buy full-width">
+            <i class="fa-solid fa-check-double"></i> Confirm & Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
